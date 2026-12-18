@@ -520,7 +520,7 @@ async function runStructuredGemini<T>(systemInstruction: string, input: string, 
   return { data: parsed, durationMs: Date.now() - started };
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '1mb' }));
@@ -2047,6 +2047,12 @@ async function startServer() {
     res.status(404).json({ ok: false, code: 'NOT_FOUND', error: 'API endpoint not found.' });
   });
 
+  return app;
+}
+
+async function startServer() {
+  const app = createApiApp();
+
   // ---- Vite Middleware (dev) or Static Dist (prod) ----
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
@@ -2073,4 +2079,6 @@ async function startServer() {
   });
 }
 
-void startServer();
+if (!process.env.VERCEL) {
+  void startServer();
+}
