@@ -1,0 +1,8 @@
+{
+  "name": "Pageframe",
+  "description": "AI-powered landing page builder with live visual editing, 16 responsive templates, HTML/CSS/JS export, and a Google Sheets and Google Apps Script backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
